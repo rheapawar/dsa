@@ -1,16 +1,15 @@
 class Solution:
     def isValid(self, s: str) -> bool:
-        stack = []
-        for x in s:
-            if x == '(':
-                stack.append(')')
-            elif x == '[':
-                stack.append(']')
-            elif x == '{':
-                stack.append('}')
+        brackets = []
+        for b in s:
+            if b == '(':
+                brackets.append(')')
+            elif b == '{':
+                brackets.append('}')
+            elif b == '[':
+                brackets.append(']')
+            elif len(brackets) != 0 and brackets[-1] == b:
+                brackets.pop()
             else:
-                if not stack or stack[-1] != x:
-                    return False
-                stack.pop()
-        return not stack
-        # general idea is the most recently added open bracket must have the first close breacket 
+                return False
+        return len(brackets) == 0
