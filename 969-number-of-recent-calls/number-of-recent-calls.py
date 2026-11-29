@@ -3,12 +3,15 @@ class RecentCounter:
 
     def __init__(self):
         self.times = deque()
+        self.counter = 0
 
     def ping(self, t: int) -> int:
         self.times.append(t)
+        self.counter += 1
         while self.times[0] < t - 3000:
             self.times.popleft()
-        return len(self.times)
+            self.counter -= 1
+        return self.counter
 
 
 # Your RecentCounter object will be instantiated and called as such:
