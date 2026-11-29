@@ -4,6 +4,9 @@ class Solution:
         """
         Do not return anything, modify nums in-place instead.
         """
-        rotated = deque(nums)
-        rotated.rotate(k)
-        nums[:] = rotated #write back into same list as before
+        #rotated = deque(nums)
+        #rotated.rotate(k)
+        #nums[:] = rotated #write back into same list as before
+
+        k %= len(nums)
+        nums[:] = nums[-k:] + nums[:-k]
