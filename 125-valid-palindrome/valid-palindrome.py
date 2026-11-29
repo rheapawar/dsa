@@ -1,16 +1,16 @@
 class Solution:
     def isPalindrome(self, s: str) -> bool:
-        s = s.lower()
+        slower = s.lower()
         l = 0
         r = len(s) - 1
         while l < r:
-            if not s[l].isalnum():
-                l += 1
+            if not slower[l].isalnum():
+                l+=1
                 continue
-            if not s[r].isalnum():
+            if not slower[r].isalnum():
                 r -= 1
                 continue
-            if(s[l] != s[r]):
+            if slower[l] != slower[r]:
                 return False
             l += 1
             r -= 1
